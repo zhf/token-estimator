@@ -1,0 +1,63 @@
+# Source files
+src/
+*.ts
+*.js
+
+# Build files (keep only dist/)
+!dist/
+
+# Development files
+test/
+tests/
+*.test.ts
+*.test.js
+*.spec.ts
+*.spec.js
+
+# Configuration files
+tsconfig.json
+jest.config.js
+webpack.config.js
+
+# Documentation
+docs/
+*.md
+!README.md
+
+# Examples
+examples/
+demo/
+
+# Tooling
+.eslintrc*
+.prettierrc*
+.nycrc*
+
+# CI/CD
+.github/
+.gitlab-ci.yml
+.travis.yml
+
+# IDE
+.vscode/
+.idea/
+
+# OS
+.DS_Store
+Thumbs.db
+
+# Environment
+.env*
+
+# Logs
+*.log
+logs/
+
+# Coverage
+coverage/
+.nyc_output/
+
+# Vibe coders
+.claude
+.codex
+.cursor

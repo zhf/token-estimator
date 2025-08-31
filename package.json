@@ -1,0 +1,17 @@
+{
+  "name": "token-estimator",
+  "version": "1.0.0",
+  "description": "A Unicode-aware token segmentation and counting library",
+  "main": "dist/index.js",
+  "types": "dist/index.d.ts",
+  "scripts": {
+    "build": "tsc",
+    "test": "echo \"Error: no test specified\" && exit 1"
+  },
+  "keywords": ["token", "segmentation", "unicode", "text", "tokenizer"],
+  "author": "",
+  "license": "ISC",
+  "devDependencies": {
+    "typescript": "^5.0.0"
+  }
+}
