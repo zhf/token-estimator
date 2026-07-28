@@ -5,6 +5,10 @@ export type Token = {
   category: 'word' | 'number' | 'whitespace' | 'punctuation' | 'emoji' | 'other'
 }
 
+// V8's Intl.Segmenter can exhibit severe allocation and runtime growth on
+// large inputs. Use the linear regex tokenizer once input exceeds this size.
+const MAX_INTL_SEGMENTER_INPUT_LENGTH = 64 * 1024
+
 /** Normalize input to canonical Unicode form (NFC) */
 const normalizeInputText = (s: string) => (s ? s.normalize('NFC') : s)
 
@@ -25,8 +29,14 @@ export function segmentIntoTokens(
   const text = normalizeInputText(sourceText || '')
   if (!text) return []
 
-  // Preferred path: Intl.Segmenter (word granularity) — handles many scripts + emoji sequences
-  if (typeof Intl !== 'undefined' && (Intl as any).Segmenter) {
+  // Preferred path for bounded inputs: Intl.Segmenter (word granularity)
+  // handles many scripts and emoji sequences well. Large inputs use the
+  // regex fallback below to avoid blocking the event loop.
+  if (
+    text.length <= MAX_INTL_SEGMENTER_INPUT_LENGTH &&
+    typeof Intl !== 'undefined' &&
+    (Intl as any).Segmenter
+  ) {
     try {
       const segmenter = new (Intl as any).Segmenter(requestedLocale, { granularity: 'word' })
       const results: Token[] = []

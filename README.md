@@ -5,7 +5,7 @@ A very fast Unicode-aware token segmentation and counting library for JavaScript
 ## Features
 
 - **Unicode-aware**: Handles international text, emoji sequences, and various scripts
-- **Robust tokenization**: Uses `Intl.Segmenter` when available for best results, with regex fallback
+- **Robust tokenization**: Uses `Intl.Segmenter` for bounded inputs and a linear regex fallback for large inputs
 - **Multiple token categories**: word, number, whitespace, punctuation, emoji, and other
 - **Token counting**: Count tokens with configurable options
 - **Text truncation**: Truncate text by token count without splitting grapheme clusters
@@ -49,6 +49,9 @@ Segments text into tokens with detailed information.
 - `options.keepWhitespace`: Include whitespace tokens (default: true)
 - `options.requestedLocale`: Locale hint for segmentation (default: 'en')
 - `options.maxTokensLimit`: Safety limit (default: 100000)
+
+Inputs larger than 64 KiB automatically use the regex tokenizer to avoid
+pathological `Intl.Segmenter` runtime and allocation behavior.
 
 **Returns:** Array of `Token` objects with properties:
 - `text`: The token text
